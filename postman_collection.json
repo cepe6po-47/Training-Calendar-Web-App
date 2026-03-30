@@ -1,0 +1,200 @@
+{
+	"info": {
+		"name": "Training Calendar API",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Users",
+			"item": [
+				{
+					"name": "Get Users",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8080/api/users",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "users"]
+						}
+					}
+				}
+			]
+		},
+		{
+			"name": "Trainings",
+			"item": [
+				{
+					"name": "Create Training",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Новый тренинг\",\n  \"description\": \"Описание\",\n  \"trainer_name\": \"Иван\",\n  \"date_time\": \"2025-12-31T10:00:00Z\",\n  \"capacity\": 10,\n  \"status\": \"planned\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/trainings",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings"]
+						}
+					}
+				},
+				{
+					"name": "List Trainings",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/trainings",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings"]
+						}
+					}
+				},
+				{
+					"name": "Get Training",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/trainings/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings", "1"]
+						}
+					}
+				},
+				{
+					"name": "Update Training",
+					"request": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Обновлённый тренинг\",\n  \"description\": \"Новое описание\",\n  \"trainer_name\": \"Пётр\",\n  \"date_time\": \"2025-12-31T11:00:00Z\",\n  \"capacity\": 20,\n  \"status\": \"planned\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8080/api/trainings/1",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings", "1"]
+						}
+					}
+				},
+				{
+					"name": "Enroll",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/trainings/1/enroll",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings", "1", "enroll"]
+						}
+					}
+				},
+				{
+					"name": "Cancel Enroll",
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/trainings/1/cancel-enroll",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings", "1", "cancel-enroll"]
+						}
+					}
+				},
+				{
+					"name": "Get Enrollments",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "1",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/trainings/1/enrollments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings", "1", "enrollments"]
+						}
+					}
+				},
+				{
+					"name": "My Enrollments",
+					"request": {
+						"method": "GET",
+						"header": [
+							{
+								"key": "X-User-Id",
+								"value": "2",
+								"type": "text"
+							}
+						],
+						"url": {
+							"raw": "http://localhost:8080/api/trainings/my-enrollments",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8080",
+							"path": ["api", "trainings", "my-enrollments"]
+						}
+					}
+				}
+			]
+		}
+	]
+}
